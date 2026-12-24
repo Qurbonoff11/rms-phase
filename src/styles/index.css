@@ -2,6 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; }
-body { @apply bg-base text-ink font-sans antialiased; }
-:focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+:root {
+  color-scheme: dark;
+}
+body {
+  @apply bg-base text-ink font-sans antialiased;
+}
+:focus-visible {
+  @apply outline outline-2 outline-offset-2 outline-accent;
+}
+
+input[type="number"] {
+  appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button {
+  appearance: none;
+}

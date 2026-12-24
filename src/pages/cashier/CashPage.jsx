@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { supabase } from "../../../../rms-phase6/src/services/supabase/client";
-import { useRows, usePoll } from "../../../../rms-phase6/src/hooks/useRows";
-import { formatMoney } from "../../../../rms-phase6/src/utils/formatMoney";
+import { supabase } from "../../services/supabase/client";
+import { useRows, usePoll } from "../../hooks/useRows";
+import { formatMoney } from "../../utils/formatMoney";
 import { METHODS } from "../../constants/labels";
-import { input, button } from "../../../../rms-phase6/src/components/common/ui";
+import Select from "../../components/common/Select";
+import { input, button } from "../../components/common/ui";
 
 const load = () =>
   supabase
@@ -66,18 +67,15 @@ function Bill({ order, onPay }) {
         placeholder="Summa (bo‘sh = hammasi)"
         className={`${input} w-full`}
       />
-      <select
+      <Select
+        label="To‘lov usuli"
         value={method}
-        onChange={(e) => setMethod(e.target.value)}
-        aria-label="To‘lov usuli"
-        className={`${input} w-full`}
-      >
-        {Object.entries(METHODS).map(([value, label]) => (
-          <option key={value} value={value}>
-            {label}
-          </option>
-        ))}
-      </select>
+        onChange={setMethod}
+        options={Object.entries(METHODS).map(([value, label]) => ({
+          value,
+          label,
+        }))}
+      />
       {method === "cash" && (
         <>
           <input

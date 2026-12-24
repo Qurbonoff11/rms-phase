@@ -14,6 +14,9 @@ import WaiterTables from "../pages/waiter/TablesPage";
 import WaiterMenu from "../pages/waiter/MenuPage";
 import OrdersPage from "../pages/waiter/OrdersPage";
 import CashPage from "../pages/cashier/CashPage";
+import OwnerDashboard from "../pages/owner/OwnerDashboard";
+import FinancePage from "../pages/owner/FinancePage";
+import SalaryPage from "../pages/owner/SalaryPage";
 import ProtectedRoute from "./ProtectedRoute";
 
 const PAGES = {
@@ -22,6 +25,7 @@ const PAGES = {
     tables: <TablesPage />,
     waiters: <WaitersPage />,
     orders: <OrdersPage />,
+    finance: <FinancePage />,
   },
   waiter: {
     tables: <WaiterTables />,
@@ -29,6 +33,7 @@ const PAGES = {
     orders: <OrdersPage />,
   },
   cashier: { orders: <CashPage /> },
+  owner: { waiters: <SalaryPage />, finance: <FinancePage /> },
 };
 
 export default function AppRoutes() {
@@ -56,6 +61,8 @@ export default function AppRoutes() {
               element={
                 section === ROLES.CASHIER ? (
                   <CashPage />
+                ) : section === ROLES.OWNER ? (
+                  <OwnerDashboard />
                 ) : (
                   <Dashboard section={section} />
                 )

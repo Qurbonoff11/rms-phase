@@ -7,7 +7,11 @@ import { ORDER_STATUS, TABLE_STATUS } from "../../constants/labels";
 import { input, button, ghost, card } from "../../components/common/ui";
 
 const loadTables = () =>
-  supabase.from("restaurant_tables").select("*").order("number");
+  supabase
+    .from("restaurant_tables")
+    .select("*")
+    .is("archived_at", null)
+    .order("number");
 const loadOrders = () =>
   supabase
     .from("orders")
