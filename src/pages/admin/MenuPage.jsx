@@ -7,7 +7,11 @@ import FilePicker from "../../components/common/FilePicker";
 import { input, button, ghost, card } from "../../components/common/ui";
 
 const loadCategories = () =>
-  supabase.from("menu_categories").select("*").order("name");
+  supabase
+    .from("menu_categories")
+    .select("*")
+    .is("archived_at", null)
+    .order("name");
 const loadItems = () =>
   supabase.from("menu_items").select("*").is("archived_at", null).order("name");
 
@@ -77,9 +81,7 @@ export default function MenuPage() {
             aria-label={`${c.name}ni o‘chirish`}
             onClick={() =>
               window.confirm(`${c.name} o‘chirilsinmi?`) &&
-              categories.act(
-                supabase.from("menu_categories").delete().eq("id", c.id),
-              )
+              categories.act(supabase.rpc("archive_category", { p_id: c.id }))
             }
           >
             {c.name} ×
