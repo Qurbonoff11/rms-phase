@@ -10,12 +10,25 @@ import Dashboard from "../pages/shared/Dashboard";
 import MenuPage from "../pages/admin/MenuPage";
 import TablesPage from "../pages/admin/TablesPage";
 import WaitersPage from "../pages/admin/WaitersPage";
+import WaiterTables from "../pages/waiter/TablesPage";
+import WaiterMenu from "../pages/waiter/MenuPage";
+import OrdersPage from "../pages/waiter/OrdersPage";
+import CashPage from "../pages/cashier/CashPage";
 import ProtectedRoute from "./ProtectedRoute";
 
-const ADMIN_PAGES = {
-  menu: <MenuPage />,
-  tables: <TablesPage />,
-  waiters: <WaitersPage />,
+const PAGES = {
+  admin: {
+    menu: <MenuPage />,
+    tables: <TablesPage />,
+    waiters: <WaitersPage />,
+    orders: <OrdersPage />,
+  },
+  waiter: {
+    tables: <WaiterTables />,
+    menu: <WaiterMenu />,
+    orders: <OrdersPage />,
+  },
+  cashier: { orders: <CashPage /> },
 };
 
 export default function AppRoutes() {
@@ -38,7 +51,16 @@ export default function AppRoutes() {
             path={HOME_BY_ROLE[section]}
             element={<AppLayout key={section} section={section} />}
           >
-            <Route index element={<Dashboard section={section} />} />
+            <Route
+              index
+              element={
+                section === ROLES.CASHIER ? (
+                  <CashPage />
+                ) : (
+                  <Dashboard section={section} />
+                )
+              }
+            />
             {NAVIGATION[section]
               .filter((i) => i.path)
               .map((i) => (
@@ -46,7 +68,7 @@ export default function AppRoutes() {
                   key={i.path}
                   path={i.path}
                   element={
-                    (section === ROLES.ADMIN && ADMIN_PAGES[i.path]) || (
+                    PAGES[section]?.[i.path] || (
                       <EmptyState
                         title={i.label}
                         text="Bu bo‘lim keyingi bosqichlarda qo‘shiladi."
