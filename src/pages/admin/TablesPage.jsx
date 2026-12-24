@@ -1,4 +1,5 @@
 import { supabase } from "../../services/supabase/client";
+import { useLive } from "../../hooks/useLive";
 import { useRows } from "../../hooks/useRows";
 import { TABLE_STATUS } from "../../constants/labels";
 import { input, button, ghost, card } from "../../components/common/ui";
@@ -22,7 +23,8 @@ async function archive(id) {
 }
 
 export default function TablesPage() {
-  const { rows, error, act } = useRows(load);
+  const { rows, error, act, reload } = useRows(load);
+  useLive(reload);
   const add = async (e) => {
     e.preventDefault();
     const form = e.target;

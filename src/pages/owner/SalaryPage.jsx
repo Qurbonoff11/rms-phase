@@ -3,6 +3,7 @@ import { supabase } from "../../services/supabase/client";
 import { useRows } from "../../hooks/useRows";
 import { formatMoney } from "../../utils/formatMoney";
 import { dayOf, monthStart } from "../../utils/dates";
+import MonthStepper from "../../components/common/MonthStepper";
 import { input, button, ghost, card } from "../../components/common/ui";
 
 const STATUS = {
@@ -173,13 +174,7 @@ export default function SalaryPage() {
   return (
     <div className="space-y-3">
       <h1 className="text-2xl font-bold">Ofitsiantlar va oylik</h1>
-      <input
-        type="month"
-        value={month.slice(0, 7)}
-        onChange={(e) => e.target.value && setMonth(`${e.target.value}-01`)}
-        aria-label="Oy"
-        className={input}
-      />
+      <MonthStepper value={month} onChange={setMonth} />
       {error && (
         <p role="alert" className="text-accent">
           {error}

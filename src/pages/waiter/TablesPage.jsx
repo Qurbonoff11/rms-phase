@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { supabase } from "../../services/supabase/client";
-import { useRows, usePoll } from "../../hooks/useRows";
+import { useLive } from "../../hooks/useLive";
+import { useRows } from "../../hooks/useRows";
 import { formatMoney } from "../../utils/formatMoney";
 import { ORDER_STATUS, TABLE_STATUS } from "../../constants/labels";
 import { input, button, ghost, card } from "../../components/common/ui";
@@ -34,9 +35,9 @@ export default function TablesPage() {
   const [cart, setCart] = useState({});
   const [note, setNote] = useState("");
   const [isBusy, setBusy] = useState(false);
-  usePoll(tables.reload);
-  usePoll(orders.reload);
-  usePoll(menu.reload);
+  useLive(tables.reload);
+  useLive(orders.reload);
+  useLive(menu.reload);
 
   const table = tables.rows.find((t) => t.id === tableId);
   const order = orders.rows.find((o) => o.table_id === tableId);

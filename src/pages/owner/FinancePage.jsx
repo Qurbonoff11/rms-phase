@@ -2,9 +2,10 @@ import { useCallback, useState } from "react";
 import { supabase } from "../../services/supabase/client";
 import { useRows } from "../../hooks/useRows";
 import { formatMoney } from "../../utils/formatMoney";
-import { dayOf } from "../../utils/dates";
+import DatePicker from "../../components/common/DatePicker";
+import { dayOf, daysAgo } from "../../utils/dates";
 import { METHODS } from "../../constants/labels";
-import { input, card } from "../../components/common/ui";
+import { card } from "../../components/common/ui";
 
 export default function FinancePage() {
   const [day, setDay] = useState(dayOf());
@@ -31,13 +32,11 @@ export default function FinancePage() {
   return (
     <div className="space-y-3">
       <h1 className="text-2xl font-bold">Moliya tarixi</h1>
-      <input
-        type="date"
+      <DatePicker
         value={day}
+        onChange={setDay}
+        min={daysAgo(60)}
         max={dayOf()}
-        onChange={(e) => e.target.value && setDay(e.target.value)}
-        aria-label="Sana"
-        className={input}
       />
       {(summary.error || payments.error) && (
         <p role="alert" className="text-accent">

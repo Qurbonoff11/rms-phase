@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { supabase } from "../../services/supabase/client";
-import { useRows, usePoll } from "../../hooks/useRows";
+import { useLive } from "../../hooks/useLive";
+import { useRows } from "../../hooks/useRows";
 import { formatMoney } from "../../utils/formatMoney";
 import { METHODS } from "../../constants/labels";
 import Select from "../../components/common/Select";
@@ -103,7 +104,7 @@ function Bill({ order, onPay }) {
 
 export default function CashPage() {
   const { rows, error, act, reload } = useRows(load);
-  usePoll(reload, 5000);
+  useLive(reload);
   return (
     <>
       <h1 className="mb-3 text-2xl font-bold">Kassa</h1>

@@ -1,5 +1,6 @@
 import { supabase } from "../../services/supabase/client";
-import { useRows, usePoll } from "../../hooks/useRows";
+import { useLive } from "../../hooks/useLive";
+import { useRows } from "../../hooks/useRows";
 import { formatMoney } from "../../utils/formatMoney";
 import { ghost, card } from "../../components/common/ui";
 
@@ -8,7 +9,7 @@ const load = () =>
 
 export default function MenuPage() {
   const { rows, error, act, reload } = useRows(load);
-  usePoll(reload);
+  useLive(reload);
   const toggle = (item) => {
     const reason = item.is_available
       ? window.prompt("Sababi (ixtiyoriy):", "")

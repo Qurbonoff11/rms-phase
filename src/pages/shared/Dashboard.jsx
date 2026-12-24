@@ -1,7 +1,8 @@
 import { useCallback } from "react";
 import { useSelector } from "react-redux";
 import { supabase } from "../../services/supabase/client";
-import { useRows, usePoll } from "../../hooks/useRows";
+import { useLive } from "../../hooks/useLive";
+import { useRows } from "../../hooks/useRows";
 import StatCard from "../../components/dashboard/StatCard";
 import Section from "../../components/dashboard/Section";
 import CategoryStrip from "../../components/menu/CategoryStrip";
@@ -117,7 +118,7 @@ export default function Dashboard({ section }) {
       [section, profile.id],
     ),
   );
-  usePoll(reload);
+  useLive(reload);
   const base = HOME_BY_ROLE[section];
   const { stats = [], categories = [], items = [], orders = [] } = data;
 

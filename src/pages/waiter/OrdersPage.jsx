@@ -1,5 +1,6 @@
 import { supabase } from "../../services/supabase/client";
-import { useRows, usePoll } from "../../hooks/useRows";
+import { useLive } from "../../hooks/useLive";
+import { useRows } from "../../hooks/useRows";
 import OrderTable from "../../components/orders/OrderTable";
 import { ORDER_STATUS } from "../../constants/labels";
 
@@ -12,7 +13,7 @@ const load = () =>
 
 export default function OrdersPage() {
   const { rows, error, reload } = useRows(load);
-  usePoll(reload);
+  useLive(reload);
   return (
     <>
       <h1 className="mb-3 text-2xl font-bold">Buyurtmalar</h1>

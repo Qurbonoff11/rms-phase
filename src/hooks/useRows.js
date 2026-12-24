@@ -25,11 +25,3 @@ export function useRows(query) {
 
   return { rows, error, act, reload };
 }
-
-// Temporary refresh until Realtime (Phase 8).
-export function usePoll(reload, ms = 10000) {
-  useEffect(() => {
-    const id = setInterval(reload, ms);
-    return () => clearInterval(id);
-  }, [reload, ms]);
-}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { supabase } from "../../services/supabase/client";
+import { useLive } from "../../hooks/useLive";
 import { useRows } from "../../hooks/useRows";
 import { formatMoney } from "../../utils/formatMoney";
 import Select from "../../components/common/Select";
@@ -31,6 +32,7 @@ async function saveItem(id, { image, ...values }) {
 export default function MenuPage() {
   const categories = useRows(loadCategories);
   const items = useRows(loadItems);
+  useLive(items.reload);
   const [editing, setEditing] = useState(null);
   const [version, setVersion] = useState(0); // remounts the item form to clear it
   const [formError, setFormError] = useState("");

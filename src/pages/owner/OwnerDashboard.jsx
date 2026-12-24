@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import { supabase } from "../../services/supabase/client";
+import { useLive } from "../../hooks/useLive";
 import { useRows } from "../../hooks/useRows";
 import StatCard from "../../components/dashboard/StatCard";
 import BarChart from "../../components/charts/BarChart";
@@ -23,6 +24,9 @@ export default function OwnerDashboard() {
       [],
     ),
   );
+  useLive(days.reload);
+  useLive(best.reload);
+  useLive(waiters.reload);
 
   const sum = (list, key) =>
     list.reduce((total, d) => total + Number(d[key]), 0);
