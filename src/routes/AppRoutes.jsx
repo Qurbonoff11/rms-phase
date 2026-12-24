@@ -1,30 +1,60 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
-import { ROLES, HOME_BY_ROLE } from '../constants/roles';
-import { NAVIGATION } from '../constants/navigation';
-import LoadingSpinner from '../components/common/LoadingSpinner';
-import EmptyState from '../components/common/EmptyState';
-import AppLayout from '../components/layout/AppLayout';
-import LoginPage from '../pages/auth/LoginPage';
-import Dashboard from '../pages/shared/Dashboard';
-import ProtectedRoute from './ProtectedRoute';
+import { Routes, Route, Navigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { ROLES, HOME_BY_ROLE } from "../constants/roles";
+import { NAVIGATION } from "../constants/navigation";
+import LoadingSpinner from "../components/common/LoadingSpinner";
+import EmptyState from "../components/common/EmptyState";
+import AppLayout from "../components/layout/AppLayout";
+import LoginPage from "../pages/auth/LoginPage";
+import Dashboard from "../pages/shared/Dashboard";
+import MenuPage from "../pages/admin/MenuPage";
+import TablesPage from "../pages/admin/TablesPage";
+import WaitersPage from "../pages/admin/WaitersPage";
+import ProtectedRoute from "./ProtectedRoute";
+
+const ADMIN_PAGES = {
+  menu: <MenuPage />,
+  tables: <TablesPage />,
+  waiters: <WaitersPage />,
+};
 
 export default function AppRoutes() {
   const { status, profile } = useSelector((state) => state.auth);
-  if (status === 'loading') return <LoadingSpinner />;
-  const home = profile ? HOME_BY_ROLE[profile.role] : '/login';
+  if (status === "loading") return <LoadingSpinner />;
+  const home = profile ? HOME_BY_ROLE[profile.role] : "/login";
 
   return (
     <Routes>
-      <Route path="/login" element={profile ? <Navigate to={home} replace /> : <LoginPage />} />
+      <Route
+        path="/login"
+        element={profile ? <Navigate to={home} replace /> : <LoginPage />}
+      />
       {Object.values(ROLES).map((section) => (
-        <Route key={section} element={<ProtectedRoute roles={[section, ROLES.ADMIN]} />}>
-          <Route path={HOME_BY_ROLE[section]} element={<AppLayout key={section} section={section} />}>
+        <Route
+          key={section}
+          element={<ProtectedRoute roles={[section, ROLES.ADMIN]} />}
+        >
+          <Route
+            path={HOME_BY_ROLE[section]}
+            element={<AppLayout key={section} section={section} />}
+          >
             <Route index element={<Dashboard section={section} />} />
-            {NAVIGATION[section].filter((i) => i.path).map((i) => (
-              <Route key={i.path} path={i.path}
-                element={<EmptyState title={i.label} text="Bu bo‘lim keyingi bosqichlarda qo‘shiladi." />} />
-            ))}
+            {NAVIGATION[section]
+              .filter((i) => i.path)
+              .map((i) => (
+                <Route
+                  key={i.path}
+                  path={i.path}
+                  element={
+                    (section === ROLES.ADMIN && ADMIN_PAGES[i.path]) || (
+                      <EmptyState
+                        title={i.label}
+                        text="Bu bo‘lim keyingi bosqichlarda qo‘shiladi."
+                      />
+                    )
+                  }
+                />
+              ))}
           </Route>
         </Route>
       ))}
